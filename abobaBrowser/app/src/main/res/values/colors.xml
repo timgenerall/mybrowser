@@ -1,0 +1,6 @@
+<resources>
+    <color name="neon_cyan">#00FFFF</color>
+    <color name="neon_pink">#FF00FF</color>
+    <color name="neon_green">#39FF14</color>
+    <color name="bg_dark">#050511</color>
+</resources>

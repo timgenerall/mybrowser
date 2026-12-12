@@ -1,0 +1,11 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="NeonTheme" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#00FFFF</item>
+        <item name="colorOnPrimary">#050511</item>
+        <item name="colorSecondary">#FF00FF</item>
+        <item name="android:windowBackground">#050511</item>
+        <item name="android:statusBarColor">#050511</item>
+        <item name="android:navigationBarColor">#050511</item>
+        <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
+    </style>
+</resources>
