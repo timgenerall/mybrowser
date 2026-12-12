@@ -1,42 +1,38 @@
-Annotations
-1 error and 1 warning
-build
-failed 3 minutes ago in 4s
-Search logs
-1s
-1s
-0s
-Run unzip -o abobaBrowser.zip -d project
-Archive:  abobaBrowser.zip
-warning:  abobaBrowser.zip appears to use backslashes as path separators
-  inflating: project/.github/workflows/build-apk.yml  
-   creating: project/app/src/
-  inflating: project/app/build.gradle.kts  
-  inflating: project/app/proguard-rules.pro  
-   creating: project/app/src/main/kotlin/
-   creating: project/app/src/main/res/
-  inflating: project/app/src/main/AndroidManifest.xml  
-   creating: project/app/src/main/kotlin/com/
-   creating: project/app/src/main/kotlin/com/aboba/
-  inflating: project/app/src/main/kotlin/com/aboba/browser/GroqClient.kt  
-  inflating: project/app/src/main/kotlin/com/aboba/browser/MainActivity.kt  
-   creating: project/app/src/main/res/mipmap-hdpi/
-  inflating: project/app/src/main/res/drawable/neon_button_bg.xml  
-  inflating: project/app/src/main/res/drawable/neon_input_bg.xml  
-  inflating: project/app/src/main/res/drawable/neon_panel_bg.xml  
-  inflating: project/app/src/main/res/layout/activity_main.xml  
-  inflating: project/app/src/main/res/values/colors.xml  
-  inflating: project/app/src/main/res/values/strings.xml  
-  inflating: project/app/src/main/res/values/styles.xml  
-  inflating: project/app/src/main/res/values/themes.xml  
-  inflating: project/.gitignore      
-  inflating: project/build.gradle.kts  
-  inflating: project/gradle.properties  
-  inflating: project/README.md       
-  inflating: project/settings.gradle.kts  
-Error: Process completed with exit code 1.
-0s
-0s
-0s
-0s
-0s
+
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Extract ZIP
+        run: python3 -m zipfile -e abobaBrowser.zip project
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build APK
+        working-directory: project
+        run: gradle assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Browser-APK
+          path: project/app/build/outputs/apk/debug/*.apk
