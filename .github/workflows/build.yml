@@ -15,8 +15,38 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Extract ZIP
-        run: python3 -m zipfile -e abobaBrowser.zip project
+      - name: Extract project
+        run: |
+          python3 - <<'PY'
+          import zipfile
+          from pathlib import Path
+
+          archive = zipfile.ZipFile("abobaBrowser.zip")
+          root = Path("project")
+
+          for item in archive.infolist():
+              name = item.filename.replace("\\", "/").lstrip("/")
+              if not name or ".." in Path(name).parts:
+                  continue
+
+              target = root / name
+
+              if item.is_dir():
+                  target.mkdir(parents=True, exist_ok=True)
+              else:
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  with archive.open(item) as src:
+                      target.write_bytes(src.read())
+
+          print("Project extracted")
+          PY
+
+      - name: Check project
+        run: |
+          ls -la project
+          ls -la project/app
+          test -f project/settings.gradle.kts
+          test -f project/app/build.gradle.kts
 
       - name: Setup Java
         uses: actions/setup-java@v4
